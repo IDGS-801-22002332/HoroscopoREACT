@@ -4,54 +4,67 @@ import appLogo from '/favicon.svg'
 import PWABadge from './PWABadge.jsx'
 import './App.css'
 
+import acuarioImg from "./assets/img/acuario.png";
+import piscisImg from "./assets/img/piscis.png";
+import ariesImg from "./assets/img/aries.png";
+import tauroImg from "./assets/img/tauro.png";
+import geminisImg from "./assets/img/gemini.png";
+import cancerImg from "./assets/img/cancer.png";
+import leoImg from "./assets/img/leo.webp";
+import virgoImg from "./assets/img/virgo.png";
+import libraImg from "./assets/img/libra.png";
+import escorpioImg from "./assets/img/escorpio.png";
+import sagitarioImg from "./assets/img/sagitario.png";
+import capricornioImg from "./assets/img/capricornio.png";
+
 
 const SIGNOS = [
   {
-    signo: "Acuario", inicio: [20, 1], fin: [18, 2], img: "/signos/acuario.png",
+    signo: "Acuario", inicio: [20, 1], fin: [18, 2], img: acuarioImg,
     recomendacion: "Hoy tu creatividad será tu mejor aliada, escucha tus ideas."
   },
   {
-    signo: "Piscis", inicio: [19, 2], fin: [20, 3], img: "/signos/piscis.png",
+    signo: "Piscis", inicio: [19, 2], fin: [20, 3], img: piscisImg,
     recomendacion: "Confía en tu intuición y dedica un tiempo a relajarte."
   },
   {
-    signo: "Aries", inicio: [21, 3], fin: [19, 4], img: "/signos/aries.png",
+    signo: "Aries", inicio: [21, 3], fin: [19, 4], img: ariesImg,
     recomendacion: "Este es tu mes de suerte, aprovecha para iniciar nuevos proyectos."
   },
   {
-    signo: "Tauro", inicio: [20, 4], fin: [20, 5], img: "/signos/tauro.png",
+    signo: "Tauro", inicio: [20, 4], fin: [20, 5], img: tauroImg,
     recomendacion: "La paciencia será tu mejor arma, evita tomar decisiones apresuradas."
   },
   {
-    signo: "Géminis", inicio: [21, 5], fin: [20, 6], img: "/signos/geminis.png",
+    signo: "Géminis", inicio: [21, 5], fin: [20, 6], img: geminisImg,
     recomendacion: "La comunicación será clave, expresa lo que piensas claramente."
   },
   {
-    signo: "Cáncer", inicio: [21, 6], fin: [22, 7], img: "/signos/cancer.png",
+    signo: "Cáncer", inicio: [21, 6], fin: [22, 7], img: cancerImg,
     recomendacion: "Dedica tiempo a tu familia y escucha a tu corazón."
   },
   {
-    signo: "Leo", inicio: [23, 7], fin: [22, 8], img: "/signos/leo.png",
+    signo: "Leo", inicio: [23, 7], fin: [22, 8], img: leoImg,
     recomendacion: "Tu liderazgo brillará, pero recuerda compartir con los demás."
   },
   {
-    signo: "Virgo", inicio: [23, 8], fin: [22, 9], img: "/signos/virgo.png",
+    signo: "Virgo", inicio: [23, 8], fin: [22, 9], img: virgoImg,
     recomendacion: "Tu orden y disciplina te abrirán puertas importantes."
   },
   {
-    signo: "Libra", inicio: [23, 9], fin: [22, 10], img: "/signos/libra.png",
+    signo: "Libra", inicio: [23, 9], fin: [22, 10], img: libraImg,
     recomendacion: "Busca el equilibrio en tus decisiones y cuida tus relaciones."
   },
   {
-    signo: "Escorpio", inicio: [23, 10], fin: [21, 11], img: "/signos/escorpio.png",
+    signo: "Escorpio", inicio: [23, 10], fin: [21, 11], img: escorpioImg,
     recomendacion: "Tu intensidad es tu fuerza, pero úsala con sabiduría."
   },
   {
-    signo: "Sagitario", inicio: [22, 11], fin: [21, 12], img: "/signos/sagitario.png",
+    signo: "Sagitario", inicio: [22, 11], fin: [21, 12], img: sagitarioImg,
     recomendacion: "Es un buen momento para aprender algo nuevo o planear un viaje."
   },
   {
-    signo: "Capricornio", inicio: [22, 12], fin: [19, 1], img: "/signos/capricornio.png",
+    signo: "Capricornio", inicio: [22, 12], fin: [19, 1], img: capricornioImg,
     recomendacion: "Tu disciplina dará frutos, sigue con paso firme hacia tus metas."
   }
 ];
@@ -87,13 +100,13 @@ export default function App() {
 
   return (
     <div className="app-root">
-      <h1 className="titulo">Horóscopo Místico</h1> {/* Título ajustado */}
+      <h1 className="titulo">Horóscopo REACT</h1> 
 
-      <div className="paneles-contenedor"> {/* Contenedor principal para centrar */}
+      <div className="paneles-contenedor"> 
         <div className="paneles">
-          {/* Panel izquierdo */}
-          <div className="panel panel-left card"> {/* Agregada clase card */}
-            <label className="label">Tu Nombre</label> {/* Etiqueta ajustada */}
+          
+          <div className="panel panel-left card"> 
+            <label className="label">Tu Nombre</label> 
             <input
               className="input nombre"
               type="text"
@@ -102,7 +115,7 @@ export default function App() {
               onChange={(e) => setNombre(e.target.value)}
             />
 
-            <label className="label">Tu Fecha de Nacimiento</label> {/* Etiqueta ajustada */}
+            <label className="label">Tu Fecha de Nacimiento</label> 
             <input
               className="input fecha"
               type="date"
@@ -110,19 +123,21 @@ export default function App() {
               onChange={(e) => setFecha(e.target.value)}
             />
 
-            <button className="btn calcular" onClick={calcularSigno}>Ver Mi Signo</button> {/* Clase y texto ajustados */}
+            <button className="btn calcular" onClick={calcularSigno}>Ver Mi Signo</button> 
           </div>
 
-          {/* Panel derecho */}
-          <div className="panel panel-right card"> {/* Agregada clase card */}
+          <div className="panel panel-right card"> 
             {signo ? (
               <>
-                <h2 className="tu-signo">{nombre ? `${nombre}, tu signo es:` : "Tu signo es:"} <span className="signo-nombre">{signo.signo}</span></h2> {/* Ajuste de texto */}
+                <h2 className="tu-signo">
+                  {nombre ? `${nombre}, tu signo es:` : "Tu signo es:"} 
+                  <span className="signo-nombre"> {signo.signo}</span>
+                </h2>
                 <div className="img-wrap">
                   <img src={signo.img} alt={signo.signo} className="signo-img" />
                 </div>
                 <p className="recomendacion">
-                  **Recomendación de hoy:** {signo.recomendacion}
+                  Recomendación de hoy: {signo.recomendacion}
                 </p>
               </>
             ) : (
